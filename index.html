@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Path</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e6dcc2; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  body { font-family: Georgia, 'Times New Roman', serif; }
+  #panel {
+    position: fixed; top: 18px; left: 18px; z-index: 10; width: 264px;
+    background: #f7f0e2; color: #3a2a1a; border: 1px solid #d8c9a8; border-radius: 4px;
+    box-shadow: 0 2px 0 #d8c9a8, 0 10px 28px rgba(58, 42, 26, .25);
+    padding: 14px 16px 12px;
+  }
+  #panel h1 { margin: 0 0 2px; font-size: 22px; letter-spacing: .01em; }
+  #panel .sub { margin: 0 0 10px; font-size: 12.5px; font-style: italic; color: #7a6248; }
+  #panel .route { font-size: 15px; margin: 0 0 10px; }
+  #panel .route b { color: #c8452d; }
+  #panel .row { display: flex; gap: 8px; margin-bottom: 10px; }
+  #panel button {
+    flex: 1; font: 13px Georgia, serif; color: #3a2a1a; background: #efe4c9;
+    border: 1px solid #c8b58e; border-radius: 3px; padding: 7px 6px; cursor: pointer;
+    box-shadow: 0 1px 0 #c8b58e;
+  }
+  #panel button:hover { background: #f7edd4; }
+  #panel .legend { font-size: 11.5px; color: #7a6248; line-height: 1.5; margin: 0; }
+  #panel .pins { font-size: 12px; color: #5a4630; margin: 0 0 8px; }
+  #panel .pins .dot { color: #c8452d; }
+  #attrib {
+    position: fixed; right: 10px; bottom: 8px; z-index: 10; font: 10.5px Georgia, serif;
+    color: #6b5a40; background: rgba(247, 240, 226, .8); padding: 2px 8px; border-radius: 3px;
+  }
+  #attrib a { color: #6b5a40; }
+  .hint {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9;
+    font: italic 14px/1.3 Georgia, serif; color: #fff6e4; opacity: .85; letter-spacing: .03em;
+    pointer-events: none; text-shadow: 0 1px 3px #5a3a20;
+  }
+  #loading {
+    position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    background: #e6dcc2; transition: opacity .5s; font: italic 17px Georgia, serif; color: #5a4630;
+  }
+  #loading.done { opacity: 0; pointer-events: none; }
+  #loading .card { background: #f7f0e2; border: 1px solid #d8c9a8; border-radius: 4px; padding: 20px 30px;
+    box-shadow: 0 2px 0 #d8c9a8, 0 10px 28px rgba(58,42,26,.25); text-align: center; }
+  #loading .stat { font-size: 12px; color: #7a6248; margin-top: 8px; font-style: normal; }
+  @media (max-width: 640px) {
+    #panel { width: auto; left: 10px; right: 10px; top: 10px; padding: 10px 12px; }
+    #panel h1 { font-size: 18px; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "papercraft/": "./papercraft/" } }</script>
+</head>
+<body>
+<div id="loading"><div class="card">Folding paper…<div class="stat" id="loadstat">reading the map</div></div></div>
+<div id="panel">
+  <h1>Paper Path</h1>
+  <p class="sub">a pop-up paper route through the city</p>
+  <p class="route" id="routelabel"></p>
+  <p class="pins" id="pinslabel"></p>
+  <div class="row">
+    <button id="flip" type="button">&#8646; Flip direction</button>
+    <button id="refold" type="button">&#8635; Fold it again</button>
+  </div>
+  <p class="legend">Drag to look around. Click the world to fold it flat and back up. Landmarks rise in the order you would pass them.</p>
+</div>
+<div id="attrib">Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot; routing: OSRM &middot; paper style: <a href="https://github.com/xikhar/papercraft">papercraft</a> (MIT)</div>
+<div class="hint" id="hint">drag to look around &middot; click to fold the world flat</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

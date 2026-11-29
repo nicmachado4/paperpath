@@ -1,0 +1,15 @@
+{
+  "city": "New York",
+  "neighborhoods": ["SoHo", "Flatiron"],
+  "landmarks": [
+    { "id": "fanelli", "name": "Fanelli Cafe", "kind": "cafe", "lat": 40.7246074, "lon": -73.9987503, "pin": true, "banner": "FANELLI CAFE" },
+    { "id": "billboard", "name": "Houston & Broadway billboard", "kind": "billboard", "lat": 40.7256, "lon": -73.9976 },
+    { "id": "moic", "name": "Museum of Ice Cream", "kind": "museum", "lat": 40.72386, "lon": -73.997919, "banner": "ICE CREAM" },
+    { "id": "singer", "name": "Little Singer Building", "kind": "singer", "lat": 40.724123, "lon": -73.998168, "banner": "SINGER BLDG" },
+    { "id": "king-green", "name": "King of Green Street", "kind": "castiron", "lat": 40.723254, "lon": -74.000704, "banner": "GREENE ST" },
+    { "id": "arch", "name": "Washington Square Arch", "kind": "arch", "lat": 40.731224, "lon": -73.99709, "banner": "WASHINGTON SQ" },
+    { "id": "flagstaff", "name": "Eternal Light Flagstaff", "kind": "flagstaff", "lat": 40.742071, "lon": -73.988724 },
+    { "id": "madison-sq", "name": "Madison Square Park", "kind": "park", "lat": 40.7414, "lon": -73.9897, "banner": "MADISON SQ PARK" },
+    { "id": "flatiron", "name": "Flatiron Building", "kind": "flatiron", "lat": 40.741004, "lon": -73.989645, "banner": "FLATIRON" }
+  ]
+}
