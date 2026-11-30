@@ -1,6 +1,6 @@
 # Paper Path
 
-A pop-up papercraft route through the city. This prototype renders a walk from
+A pop-up papercraft route through the city. This prototype renders a ride from
 SoHo to the Flatiron Building (and back) as a paper diorama: the route is a red
 ribbon on a printed paper street map, placeholder buildings give the city its
 texture, and real landmarks rise as hand-built paper pieces in the order you
@@ -11,7 +11,7 @@ would pass them.
 Static site, no build step. Serve the folder and open index.html
 (e.g. `python3 -m http.server`). Desktop-first; phones work, with the panel stacked.
 
-- `?dir=reverse` or the "Flip direction" button walks Flatiron → SoHo.
+- `?dir=reverse` or the "Flip direction" button rides Flatiron → SoHo.
 - Drag to look around. Click the world to fold it flat and back up.
 
 ## Data
